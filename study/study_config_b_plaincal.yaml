@@ -1,0 +1,61 @@
+# Two-arm SO-101 policy-transfer study: conditions and thresholds.
+# Add, remove, or set `enabled: false` to skip a condition.
+# Joint names: shoulder_pan, shoulder_lift, elbow_flex, wrist_flex, wrist_roll, gripper.
+
+# Which robot calibration id belongs to each arm. run_session refuses to start if
+# --robot.id does not match (protects against running arm B with arm A's calibration).
+# Leave null to skip the check.
+arms:
+  A: {robot_id: saronic_follower}        # set to saronic_follower_calN for A_calfileN runs
+  B: {robot_id: arm_b_follower}   # plain arm B calibration (no fit), for continuous miss collection
+
+conditions:
+  A_base:  {arm: A, enabled: true}
+  A_end:   {arm: A, enabled: true}            # end-of-study control, same settings as A_base
+  A_calfile2: {arm: A, enabled: true}         # calibration file saronic_follower_cal2.json: shoulder_pan +2.02 deg
+  A_calfile4: {arm: A, enabled: true}         # calibration file saronic_follower_cal4.json: shoulder_pan +4.04 deg
+  A_calfile10: {arm: A, enabled: true}        # calibration file saronic_follower_cal10.json: shoulder_pan +10.02 deg
+  B_base:  {arm: B, enabled: true}
+  B_plaincal: {arm: B, enabled: true}         # arm_b_follower.json, no fitted calibration
+  B_cal2:  {arm: B, enabled: true, offset_deg: {shoulder_pan: 2.0}}
+  B_cal4:  {arm: B, enabled: true, offset_deg: {shoulder_pan: 4.0}}
+  B_soft:  {arm: B, enabled: true, p_gain_scale: {shoulder_lift: 0.5, elbow_flex: 0.5}}
+  B_loose: {arm: B, enabled: false, label_only: true}   # physical change; pass --note
+
+safety:
+  max_offset_deg: 5.0          # calibration offsets above this are refused
+
+thermal:                       # degrees C
+  start_max_c: 40              # session start: wait until every servo is at or below this
+  pause_at_c: 60               # after an episode: pause if any servo is at or above this...
+  resume_at_c: 50              # ...until every servo is at or below this
+  abort_at_c: 65               # during an episode: end it early and flag it
+  print_every_s: 10
+
+logging:
+  read_load: true              # Present_Load every frame
+  read_current: true           # Present_Current every frame
+  slow_every_s: 1.0            # Present_Temperature + Present_Voltage period
+  late_frame_tolerance: 0.10   # a frame is "late" if loop_dt > (1 + this) / fps
+
+photos:
+  settle_s: 1.5                # wait after the episode before the after-photo
+  n_reference: 5               # empty-pad reference frames at session start
+  rest_move_s: 3.0             # slow move to rest if the arm is still in view
+
+# Where sidecars, photos and logs go: <output_root>/<dataset name>/
+output_root: ~/.cache/huggingface/lerobot/study
+
+scoring:
+  fail_if_overhang_pct_over: 50     # your rule: more than 50% of the die off the pad = failure
+  pad_width_side: short             # pad_width_mm is the pad's short side (or: long)
+  ignore_rect: null                 # [x, y, w, h] px region to ignore (burned-in text), or null
+  pad_min_value: 220                # pad = very bright (HSV V, 0-255); tape border is ~150-165
+  pad_max_saturation: 120           # ...and not strongly colored (paper reads ~75 under warm light)
+  die_dark_max_gray: 100            # die pixels are darker than this (0-255)
+  die_min_diff: 40                  # ...and differ from the reference by more than this
+  close_kernel_px: 7
+  open_kernel_px: 5
+  target_max_saturation: 120       # target area = paper + tape (HSV S <= this); table and die are ~245
+  arm_min_area_px: 1500             # changed blob entering the target area with this much area outside it = arm in view
+  die_area_tolerance: 0.4           # photo_ok=false if die area is outside median*(1 +/- this)

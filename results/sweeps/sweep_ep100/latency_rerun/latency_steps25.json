@@ -1,0 +1,17 @@
+{
+  "policy_path": "outputs/checkpoints/diffusion_pusht_migrated",
+  "device": "mps",
+  "num_inference_steps": 25,
+  "n_action_steps": 8,
+  "batch_size": 1,
+  "warmup": 3,
+  "iters": 20,
+  "mean_ms": 4049.323214555625,
+  "p90_ms": 4860.905383666977,
+  "min_ms": 2739.3812499940395,
+  "max_ms": 5134.103375021368,
+  "action_shape": [
+    1,
+    2
+  ]
+}

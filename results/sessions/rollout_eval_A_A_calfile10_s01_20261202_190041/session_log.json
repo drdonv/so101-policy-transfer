@@ -1,0 +1,194 @@
+{
+  "arm_id": "A",
+  "session_id": "s01",
+  "condition_id": "A_calfile10",
+  "condition": {
+    "condition_id": "A_calfile10",
+    "arm": "A",
+    "offset_deg": {},
+    "p_gain_scale": {},
+    "label_only": false,
+    "note": ""
+  },
+  "robot_id": "saronic_follower_cal10",
+  "port": "/dev/tty.usbmodem5B3E0891431",
+  "dataset_repo_id": "local/rollout_eval_A_A_calfile10_s01_20261202_190041",
+  "dataset_root": "/Users/drdonv/.cache/huggingface/lerobot/local/rollout_eval_A_A_calfile10_s01_20261202_190041",
+  "policy_path": "drdonv/act_so101_saronic_yellow_32eps_armup_ending",
+  "checkpoint_file": "/Users/drdonv/.cache/huggingface/hub/models--drdonv--act_so101_saronic_yellow_32eps_armup_ending/snapshots/9309d0b895693ddf38dbfe46663eb737db86af98/model.safetensors",
+  "checkpoint_sha256": "1c85e144403f6b99a7f01cb6c003183677a0af7a9e099d5bf94ede473b239138",
+  "calibration_file": "/Users/drdonv/.cache/huggingface/lerobot/calibration/robots/so_follower/saronic_follower_cal10.json",
+  "calibration_sha256": "f0a63b33e56ceb096cfdab7155c54d168da216014057061e738cc16444960988",
+  "lerobot_version": "0.6.2",
+  "fps": 30.0,
+  "episode_time_s": 50,
+  "n_spots": 1,
+  "pad_width_mm": 0.0,
+  "log_extras": true,
+  "study_config": {
+    "arms": {
+      "A": {
+        "robot_id": "saronic_follower_cal10"
+      },
+      "B": {
+        "robot_id": null
+      }
+    },
+    "conditions": {
+      "A_base": {
+        "arm": "A",
+        "enabled": true
+      },
+      "A_end": {
+        "arm": "A",
+        "enabled": true
+      },
+      "A_calfile2": {
+        "arm": "A",
+        "enabled": true
+      },
+      "A_calfile10": {
+        "arm": "A",
+        "enabled": true
+      },
+      "B_base": {
+        "arm": "B",
+        "enabled": true
+      },
+      "B_cal2": {
+        "arm": "B",
+        "enabled": true,
+        "offset_deg": {
+          "shoulder_pan": 2.0
+        }
+      },
+      "B_cal4": {
+        "arm": "B",
+        "enabled": true,
+        "offset_deg": {
+          "shoulder_pan": 4.0
+        }
+      },
+      "B_soft": {
+        "arm": "B",
+        "enabled": true,
+        "p_gain_scale": {
+          "shoulder_lift": 0.5,
+          "elbow_flex": 0.5
+        }
+      },
+      "B_loose": {
+        "arm": "B",
+        "enabled": false,
+        "label_only": true
+      }
+    },
+    "safety": {
+      "max_offset_deg": 5.0
+    },
+    "thermal": {
+      "start_max_c": 40,
+      "pause_at_c": 60,
+      "resume_at_c": 50,
+      "abort_at_c": 65,
+      "print_every_s": 10
+    },
+    "logging": {
+      "read_load": true,
+      "read_current": true,
+      "slow_every_s": 1.0,
+      "late_frame_tolerance": 0.1
+    },
+    "photos": {
+      "settle_s": 1.5,
+      "n_reference": 5,
+      "rest_move_s": 3.0
+    },
+    "output_root": "~/.cache/huggingface/lerobot/study",
+    "scoring": {
+      "fail_if_overhang_pct_over": 50,
+      "pad_width_side": "short",
+      "ignore_rect": null,
+      "pad_min_value": 220,
+      "pad_max_saturation": 120,
+      "die_dark_max_gray": 100,
+      "die_min_diff": 40,
+      "close_kernel_px": 7,
+      "open_kernel_px": 5,
+      "target_max_saturation": 120,
+      "arm_min_area_px": 1500,
+      "die_area_tolerance": 0.4
+    }
+  },
+  "started_at": 1796266841.935797,
+  "stiffness": {
+    "before": {
+      "shoulder_pan": 16,
+      "shoulder_lift": 16,
+      "elbow_flex": 16,
+      "wrist_flex": 16,
+      "wrist_roll": 16,
+      "gripper": 16
+    },
+    "during": {
+      "shoulder_pan": 16,
+      "shoulder_lift": 16,
+      "elbow_flex": 16,
+      "wrist_flex": 16,
+      "wrist_roll": 16,
+      "gripper": 16
+    }
+  },
+  "thermal_pauses": [],
+  "checks": [
+    {
+      "reason": "condition_start",
+      "status": "skipped: arm_measurements.py not built yet",
+      "trial_count": 0,
+      "time": 1796266847.044893
+    },
+    {
+      "reason": "condition_end",
+      "status": "skipped: arm_measurements.py not built yet",
+      "trial_count": 1,
+      "time": 1796266875.7897549
+    }
+  ],
+  "episodes": [
+    {
+      "started_at": 1796266847.074611,
+      "start_spot": 0,
+      "offset_deg": {
+        "shoulder_pan": 0.0,
+        "shoulder_lift": 0.0,
+        "elbow_flex": 0.0,
+        "wrist_flex": 0.0,
+        "wrist_roll": 0.0,
+        "gripper": 0.0
+      },
+      "p_gain": {
+        "shoulder_pan": 16,
+        "shoulder_lift": 16,
+        "elbow_flex": 16,
+        "wrist_flex": 16,
+        "wrist_roll": 16,
+        "gripper": 16
+      },
+      "thermal_pause_before": null,
+      "thermal_abort": false,
+      "episode_index": 0,
+      "n_frames": 476,
+      "n_dataset_frames": 476,
+      "frames_match": true,
+      "loop_dt_mean_ms": 34.95135517692879,
+      "loop_dt_p95_ms": 36.392554454505444,
+      "n_late_frames": 21,
+      "telemetry_read_errors": 0
+    }
+  ],
+  "warnings": [],
+  "n_episodes_total": 1,
+  "teardown_started_at": 1796266875.789422,
+  "ended_at": 1796266880.423051,
+  "n_episodes_saved": 1
+}

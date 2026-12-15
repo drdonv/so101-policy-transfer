@@ -1,0 +1,135 @@
+{
+  "step": "1-baseline",
+  "date": "2026-11-02",
+  "checkpoint": {
+    "hub_id": "lerobot/diffusion_pusht",
+    "hub_revision": "84a7c23178445c6bbf7e1a884ff497017910f653",
+    "evaluated_path": "outputs/checkpoints/diffusion_pusht_migrated",
+    "note": "Hub checkpoint predates the processor format; converted with LeRobot's migrate_policy_normalization.py via experiments/migrate_checkpoint.py. Verified lossless: 213/213 weights bit-identical, 8 normalization buffers reproduced exactly in processor stats."
+  },
+  "environment": {
+    "lerobot_version": "0.6.2",
+    "lerobot_git_commit": "8c894413c0967d83624d17a440afd70754fddb01",
+    "torch_version": "2.11.0",
+    "python_version": "3.12.14",
+    "gymnasium_version": "1.3.0",
+    "gym_pusht_version": "0.1.8",
+    "macos_version": "15.7.3 (24G419)",
+    "chip": "Apple M2 (8 cores)",
+    "device": "mps",
+    "mps_fallback_used": false
+  },
+  "commands": {
+    "migrate": "python experiments/migrate_checkpoint.py --pretrained-path lerobot/diffusion_pusht --output-dir outputs/checkpoints/diffusion_pusht_migrated",
+    "smoke": "lerobot-eval --policy.path=outputs/checkpoints/diffusion_pusht_migrated --env.type=pusht --policy.device=mps --eval.n_episodes=2 --eval.batch_size=1 --eval.use_async_envs=false --output_dir=outputs/eval/smoke",
+    "baseline": "lerobot-eval --policy.path=outputs/checkpoints/diffusion_pusht_migrated --env.type=pusht --policy.device=mps --eval.n_episodes=20 --eval.use_async_envs=false --output_dir=outputs/eval/baseline",
+    "latency": "python experiments/measure_latency.py --policy-path outputs/checkpoints/diffusion_pusht_migrated --out experiments/results/latency_baseline.json"
+  },
+  "eval_settings": {
+    "n_episodes": 20,
+    "batch_size": 5,
+    "batch_size_note": "default 0 = auto: floor(8 cores * 0.7) = 5",
+    "use_async_envs": false,
+    "seed": 1000,
+    "max_steps_per_episode": 300
+  },
+  "policy_defaults": {
+    "num_inference_steps": 100,
+    "num_inference_steps_note": "config value is null -> falls back to num_train_timesteps=100",
+    "n_action_steps": 8,
+    "horizon": 16,
+    "n_obs_steps": 2,
+    "noise_scheduler_type": "DDPM",
+    "num_train_timesteps": 100
+  },
+  "results": {
+    "pc_success": 80.0,
+    "n_success": 16,
+    "pc_success_95ci_wilson": [
+      58.4,
+      91.9
+    ],
+    "avg_sum_reward": 106.5006933816799,
+    "avg_max_reward": 0.9687661801756089,
+    "per_episode_success": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      false,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "per_episode_max_reward": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.984,
+      1.0,
+      1.0,
+      0.953,
+      1.0,
+      1.0,
+      0.977,
+      1.0,
+      1.0,
+      1.0,
+      0.461,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "eval_s": 1159.530480146408,
+    "eval_ep_s": 57.97652400732041,
+    "wall_clock_s": 1166.73,
+    "inference_ms_mean": 4284.39,
+    "inference_ms_p90": 4311.2,
+    "inference_ms_min": 4263.98,
+    "inference_ms_max": 4372.13,
+    "inference_timing_setup": "batch 1, 3 warmup + 20 timed select_action calls, policy.reset() before each so every call runs the full 100-step denoise, torch.mps.synchronize() before each timer stop"
+  },
+  "published_reference": {
+    "source": "eval_info.json in lerobot/diffusion_pusht",
+    "pc_success": 65.4,
+    "avg_max_reward": 0.955,
+    "n_episodes": 500
+  },
+  "videos": [
+    "outputs/eval/baseline/videos/pusht_0/eval_episode_0.mp4",
+    "outputs/eval/baseline/videos/pusht_0/eval_episode_1.mp4",
+    "outputs/eval/baseline/videos/pusht_0/eval_episode_2.mp4",
+    "outputs/eval/baseline/videos/pusht_0/eval_episode_3.mp4",
+    "outputs/eval/baseline/videos/pusht_0/eval_episode_4.mp4",
+    "outputs/eval/baseline/videos/pusht_0/eval_episode_5.mp4",
+    "outputs/eval/baseline/videos/pusht_0/eval_episode_6.mp4",
+    "outputs/eval/baseline/videos/pusht_0/eval_episode_7.mp4",
+    "outputs/eval/baseline/videos/pusht_0/eval_episode_8.mp4",
+    "outputs/eval/baseline/videos/pusht_0/eval_episode_9.mp4"
+  ],
+  "videos_note": "lerobot-eval renders at most 10 episodes; episodes 10-19 have no video.",
+  "step2_overridable_flags": {
+    "--policy.num_inference_steps": "confirmed by run: 1-episode lerobot-eval with =10 logged 'num_inference_steps': 10, episode 34 s vs ~150 s (outputs/eval/override_check); also measure_latency.py --num-inference-steps",
+    "--policy.n_action_steps": "confirmed by run: =4 logged 'n_action_steps': 4 (same check); must satisfy n_action_steps <= horizon - n_obs_steps + 1 = 15; also measure_latency.py --n-action-steps",
+    "--eval.n_episodes": "confirmed",
+    "--eval.batch_size": "confirmed",
+    "--eval.use_async_envs": "confirmed; must be false (gym_pusht not registered in forkserver workers)",
+    "--policy.device": "confirmed",
+    "--output_dir": "confirmed"
+  }
+}

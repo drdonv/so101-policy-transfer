@@ -1,0 +1,199 @@
+{
+  "arm_id": "A",
+  "session_id": "s04",
+  "condition_id": "A_base",
+  "condition": {
+    "condition_id": "A_base",
+    "arm": "A",
+    "offset_deg": {},
+    "p_gain_scale": {},
+    "label_only": false,
+    "note": "{'off-spot': '1-2-3-4 x4 then 1-2 x2'}"
+  },
+  "robot_id": "saronic_follower",
+  "port": "/dev/tty.usbmodem5B3E0891431",
+  "dataset_repo_id": "local/rollout_eval_A_A_base_s04_20261215_114524",
+  "dataset_root": "/Users/drdonv/.cache/huggingface/lerobot/local/rollout_eval_A_A_base_s04_20261215_114524",
+  "policy_path": "drdonv/act_so101_saronic_yellow_32eps_armup_ending",
+  "checkpoint_file": "/Users/drdonv/.cache/huggingface/hub/models--drdonv--act_so101_saronic_yellow_32eps_armup_ending/snapshots/9309d0b895693ddf38dbfe46663eb737db86af98/model.safetensors",
+  "checkpoint_sha256": "1c85e144403f6b99a7f01cb6c003183677a0af7a9e099d5bf94ede473b239138",
+  "calibration_file": "/Users/drdonv/.cache/huggingface/lerobot/calibration/robots/so_follower/saronic_follower.json",
+  "calibration_sha256": "a102227c00f7e7c9596c3d9e4283a5d203ae0008312e3fb10af557b1ef7c69e0",
+  "lerobot_version": "0.6.2",
+  "fps": 30.0,
+  "episode_time_s": 50,
+  "n_spots": 1,
+  "pad_width_mm": 0.0,
+  "log_extras": true,
+  "study_config": {
+    "arms": {
+      "A": {
+        "robot_id": "saronic_follower"
+      },
+      "B": {
+        "robot_id": "arm_b_follower_fit_pan0_up1p5"
+      }
+    },
+    "conditions": {
+      "A_base": {
+        "arm": "A",
+        "enabled": true
+      },
+      "A_end": {
+        "arm": "A",
+        "enabled": true
+      },
+      "A_calfile2": {
+        "arm": "A",
+        "enabled": true
+      },
+      "A_calfile4": {
+        "arm": "A",
+        "enabled": true
+      },
+      "A_calfile10": {
+        "arm": "A",
+        "enabled": true
+      },
+      "B_base": {
+        "arm": "B",
+        "enabled": true
+      },
+      "B_cal2": {
+        "arm": "B",
+        "enabled": true,
+        "offset_deg": {
+          "shoulder_pan": 2.0
+        }
+      },
+      "B_cal4": {
+        "arm": "B",
+        "enabled": true,
+        "offset_deg": {
+          "shoulder_pan": 4.0
+        }
+      },
+      "B_soft": {
+        "arm": "B",
+        "enabled": true,
+        "p_gain_scale": {
+          "shoulder_lift": 0.5,
+          "elbow_flex": 0.5
+        }
+      },
+      "B_loose": {
+        "arm": "B",
+        "enabled": false,
+        "label_only": true
+      }
+    },
+    "safety": {
+      "max_offset_deg": 5.0
+    },
+    "thermal": {
+      "start_max_c": 40,
+      "pause_at_c": 60,
+      "resume_at_c": 50,
+      "abort_at_c": 65,
+      "print_every_s": 10
+    },
+    "logging": {
+      "read_load": true,
+      "read_current": true,
+      "slow_every_s": 1.0,
+      "late_frame_tolerance": 0.1
+    },
+    "photos": {
+      "settle_s": 1.5,
+      "n_reference": 5,
+      "rest_move_s": 3.0
+    },
+    "output_root": "~/.cache/huggingface/lerobot/study",
+    "scoring": {
+      "fail_if_overhang_pct_over": 50,
+      "pad_width_side": "short",
+      "ignore_rect": null,
+      "pad_min_value": 220,
+      "pad_max_saturation": 120,
+      "die_dark_max_gray": 100,
+      "die_min_diff": 40,
+      "close_kernel_px": 7,
+      "open_kernel_px": 5,
+      "target_max_saturation": 120,
+      "arm_min_area_px": 1500,
+      "die_area_tolerance": 0.4
+    }
+  },
+  "started_at": 1797363925.3629131,
+  "stiffness": {
+    "before": {
+      "shoulder_pan": 16,
+      "shoulder_lift": 16,
+      "elbow_flex": 16,
+      "wrist_flex": 16,
+      "wrist_roll": 16,
+      "gripper": 16
+    },
+    "during": {
+      "shoulder_pan": 16,
+      "shoulder_lift": 16,
+      "elbow_flex": 16,
+      "wrist_flex": 16,
+      "wrist_roll": 16,
+      "gripper": 16
+    }
+  },
+  "thermal_pauses": [],
+  "checks": [
+    {
+      "reason": "condition_start",
+      "status": "skipped: arm_measurements.py not built yet",
+      "trial_count": 0,
+      "time": 1797363947.747124
+    },
+    {
+      "reason": "condition_end",
+      "status": "skipped: arm_measurements.py not built yet",
+      "trial_count": 1,
+      "time": 1797363994.773841
+    }
+  ],
+  "episodes": [
+    {
+      "started_at": 1797363947.773514,
+      "start_spot": 0,
+      "offset_deg": {
+        "shoulder_pan": 0.0,
+        "shoulder_lift": 0.0,
+        "elbow_flex": 0.0,
+        "wrist_flex": 0.0,
+        "wrist_roll": 0.0,
+        "gripper": 0.0
+      },
+      "p_gain": {
+        "shoulder_pan": 16,
+        "shoulder_lift": 16,
+        "elbow_flex": 16,
+        "wrist_flex": 16,
+        "wrist_roll": 16,
+        "gripper": 16
+      },
+      "thermal_pause_before": null,
+      "thermal_abort": false,
+      "episode_index": 0,
+      "n_frames": 473,
+      "n_dataset_frames": 473,
+      "frames_match": true,
+      "loop_dt_mean_ms": 34.95375618019923,
+      "loop_dt_p95_ms": 35.40165219164919,
+      "n_late_frames": 15,
+      "telemetry_read_errors": 0
+    }
+  ],
+  "warnings": [],
+  "n_episodes_total": 1,
+  "error": "Traceback (most recent call last):\n  File \"/Users/drdonv/Calpoly-CSC/lerobot/tools/study/study_strategy.py\", line 392, in run\n    super().run(ctx)\n  File \"/Users/drdonv/Calpoly-CSC/lerobot/src/lerobot/rollout/strategies/episodic.py\", line 181, in run\n    self._reset_loop(\n  File \"/Users/drdonv/Calpoly-CSC/lerobot/src/lerobot/rollout/strategies/episodic.py\", line 303, in _reset_loop\n    obs = robot.get_observation()\n          ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/drdonv/Calpoly-CSC/lerobot/src/lerobot/rollout/robot_wrapper.py\", line 44, in get_observation\n    return self._robot.get_observation()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/drdonv/Calpoly-CSC/lerobot/tools/study/conditions.py\", line 143, in get_observation\n    obs = self._robot.get_observation()\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/drdonv/Calpoly-CSC/lerobot/src/lerobot/utils/decorators.py\", line 29, in wrapper\n    return func(self, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/drdonv/Calpoly-CSC/lerobot/src/lerobot/robots/so_follower/so_follower.py\", line 192, in get_observation\n    obs_dict[cam_key] = cam.read_latest()\n                        ^^^^^^^^^^^^^^^^^\n  File \"/Users/drdonv/Calpoly-CSC/lerobot/src/lerobot/utils/decorators.py\", line 29, in wrapper\n    return func(self, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/drdonv/Calpoly-CSC/lerobot/src/lerobot/cameras/opencv/camera_opencv.py\", line 610, in read_latest\n    raise TimeoutError(\nTimeoutError: OpenCVCamera(0) latest frame is too old: 508.2 ms (max allowed: 500 ms).\n",
+  "teardown_started_at": 1797363994.7735271,
+  "ended_at": 1797363996.26463,
+  "n_episodes_saved": 1
+}

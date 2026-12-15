@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" viewBox="0 0 880 400" font-family="-apple-system, Helvetica, Arial, sans-serif">
+<rect width="880" height="400" fill="#fcfcfb"/>
+<text x="20" y="30" font-size="17" font-weight="600" fill="#0b0b0b">Diffusion Policy on PushT: fewer denoising steps</text>
+<text x="20" y="52" font-size="12.5" fill="#52514e">100 episodes per setting, same seeds, n_action_steps = 8, Apple M2 (mps). Whiskers: 95% Wilson interval.</text>
+<text x="70" y="80" font-size="13.5" font-weight="600" fill="#0b0b0b">Success rate</text>
+<line x1="70" x2="400" y1="350.0" y2="350.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="62" y="354.0" font-size="11" fill="#898781" text-anchor="end">0%</text>
+<line x1="70" x2="400" y1="287.5" y2="287.5" stroke="#e1e0d9" stroke-width="1"/>
+<text x="62" y="291.5" font-size="11" fill="#898781" text-anchor="end">25%</text>
+<line x1="70" x2="400" y1="225.0" y2="225.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="62" y="229.0" font-size="11" fill="#898781" text-anchor="end">50%</text>
+<line x1="70" x2="400" y1="162.5" y2="162.5" stroke="#e1e0d9" stroke-width="1"/>
+<text x="62" y="166.5" font-size="11" fill="#898781" text-anchor="end">75%</text>
+<line x1="70" x2="400" y1="100.0" y2="100.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="62" y="104.0" font-size="11" fill="#898781" text-anchor="end">100%</text>
+<line x1="70" x2="400" y1="350.0" y2="350.0" stroke="#c3c2b7" stroke-width="1"/>
+<line x1="70" x2="400" y1="167.5" y2="167.5" stroke="#898781" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="400" y="80" font-size="11" fill="#898781" text-anchor="end">- - - 100-step baseline 73%</text>
+<line x1="103.0" x2="103.0" y1="199.0" y2="154.75" stroke="#2a78d6" stroke-width="2"/>
+<line x1="98.0" x2="108.0" y1="199.0" y2="199.0" stroke="#2a78d6" stroke-width="2"/>
+<line x1="98.0" x2="108.0" y1="154.75" y2="154.75" stroke="#2a78d6" stroke-width="2"/>
+<circle cx="103.0" cy="175.0" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>5 steps: 70% (95% CI 60%-78%)</title></circle>
+<text x="103.0" y="367.0" font-size="11.5" fill="#52514e" text-anchor="middle">5</text>
+<line x1="169.0" x2="169.0" y1="204.25" y2="159.25" stroke="#2a78d6" stroke-width="2"/>
+<line x1="164.0" x2="174.0" y1="204.25" y2="204.25" stroke="#2a78d6" stroke-width="2"/>
+<line x1="164.0" x2="174.0" y1="159.25" y2="159.25" stroke="#2a78d6" stroke-width="2"/>
+<circle cx="169.0" cy="180.0" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>10 steps: 68% (95% CI 58%-76%)</title></circle>
+<text x="169.0" y="367.0" font-size="11.5" fill="#52514e" text-anchor="middle">10</text>
+<line x1="235.0" x2="235.0" y1="224.5" y2="177.25" stroke="#2a78d6" stroke-width="2"/>
+<line x1="230.0" x2="240.0" y1="224.5" y2="224.5" stroke="#2a78d6" stroke-width="2"/>
+<line x1="230.0" x2="240.0" y1="177.25" y2="177.25" stroke="#2a78d6" stroke-width="2"/>
+<circle cx="235.0" cy="200.0" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>25 steps: 60% (95% CI 50%-69%)</title></circle>
+<text x="235.0" y="367.0" font-size="11.5" fill="#52514e" text-anchor="middle">25</text>
+<line x1="301.0" x2="301.0" y1="211.75" y2="166.0" stroke="#2a78d6" stroke-width="2"/>
+<line x1="296.0" x2="306.0" y1="211.75" y2="211.75" stroke="#2a78d6" stroke-width="2"/>
+<line x1="296.0" x2="306.0" y1="166.0" y2="166.0" stroke="#2a78d6" stroke-width="2"/>
+<circle cx="301.0" cy="187.5" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>50 steps: 65% (95% CI 55%-74%)</title></circle>
+<text x="301.0" y="367.0" font-size="11.5" fill="#52514e" text-anchor="middle">50</text>
+<line x1="367.0" x2="367.0" y1="191.0" y2="148.25" stroke="#2a78d6" stroke-width="2"/>
+<line x1="362.0" x2="372.0" y1="191.0" y2="191.0" stroke="#2a78d6" stroke-width="2"/>
+<line x1="362.0" x2="372.0" y1="148.25" y2="148.25" stroke="#2a78d6" stroke-width="2"/>
+<circle cx="367.0" cy="167.5" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>100 steps: 73% (95% CI 64%-81%)</title></circle>
+<text x="367.0" y="367.0" font-size="11.5" fill="#52514e" text-anchor="middle">100</text>
+<text x="235.0" y="386.0" font-size="11.5" fill="#898781" text-anchor="middle">denoising steps (num_inference_steps)</text>
+<text x="540" y="80" font-size="13.5" font-weight="600" fill="#0b0b0b">Time per plan, best case (s)</text>
+<line x1="540" x2="870" y1="350.0" y2="350.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="532" y="354.0" font-size="11" fill="#898781" text-anchor="end">0.0</text>
+<line x1="540" x2="870" y1="300.0" y2="300.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="532" y="304.0" font-size="11" fill="#898781" text-anchor="end">1.0</text>
+<line x1="540" x2="870" y1="250.0" y2="250.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="532" y="254.0" font-size="11" fill="#898781" text-anchor="end">2.0</text>
+<line x1="540" x2="870" y1="200.0" y2="200.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="532" y="204.0" font-size="11" fill="#898781" text-anchor="end">3.0</text>
+<line x1="540" x2="870" y1="150.0" y2="150.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="532" y="154.0" font-size="11" fill="#898781" text-anchor="end">4.0</text>
+<line x1="540" x2="870" y1="100.0" y2="100.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="532" y="104.0" font-size="11" fill="#898781" text-anchor="end">5.0</text>
+<line x1="540" x2="870" y1="350.0" y2="350.0" stroke="#c3c2b7" stroke-width="1"/>
+<path d="M560.0,350.0 V343.0 Q560.0,339.0 564.0,339.0 H582.0 Q586.0,339.0 586.0,343.0 V350.0 Z" fill="#2a78d6"><title>5 steps: 0.2</title></path>
+<text x="573.0" y="333.0" font-size="11" fill="#52514e" text-anchor="middle">0.2</text>
+<text x="573.0" y="367.0" font-size="11.5" fill="#52514e" text-anchor="middle">5</text>
+<path d="M626.0,350.0 V332.39 Q626.0,328.39 630.0,328.39 H648.0 Q652.0,328.39 652.0,332.39 V350.0 Z" fill="#2a78d6"><title>10 steps: 0.4</title></path>
+<text x="639.0" y="322.39" font-size="11" fill="#52514e" text-anchor="middle">0.4</text>
+<text x="639.0" y="367.0" font-size="11.5" fill="#52514e" text-anchor="middle">10</text>
+<path d="M692.0,350.0 V300.59000000000003 Q692.0,296.59000000000003 696.0,296.59000000000003 H714.0 Q718.0,296.59000000000003 718.0,300.59000000000003 V350.0 Z" fill="#2a78d6"><title>25 steps: 1.1</title></path>
+<text x="705.0" y="290.59000000000003" font-size="11" fill="#52514e" text-anchor="middle">1.1</text>
+<text x="705.0" y="367.0" font-size="11.5" fill="#52514e" text-anchor="middle">25</text>
+<path d="M758.0,350.0 V246.06 Q758.0,242.06 762.0,242.06 H780.0 Q784.0,242.06 784.0,246.06 V350.0 Z" fill="#2a78d6"><title>50 steps: 2.2</title></path>
+<text x="771.0" y="236.06" font-size="11" fill="#52514e" text-anchor="middle">2.2</text>
+<text x="771.0" y="367.0" font-size="11.5" fill="#52514e" text-anchor="middle">50</text>
+<path d="M824.0,350.0 V140.8 Q824.0,136.8 828.0,136.8 H846.0 Q850.0,136.8 850.0,140.8 V350.0 Z" fill="#2a78d6"><title>100 steps: 4.3</title></path>
+<text x="837.0" y="130.8" font-size="11" fill="#52514e" text-anchor="middle">4.3</text>
+<text x="837.0" y="367.0" font-size="11.5" fill="#52514e" text-anchor="middle">100</text>
+<text x="705.0" y="386.0" font-size="11.5" fill="#898781" text-anchor="middle">denoising steps (num_inference_steps)</text>
+</svg>
