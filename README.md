@@ -48,7 +48,7 @@ tools/analysis/    start position finder + stats
 calibration/       LeRobot calibration files for both arms and the leader arm
 results/           per-session results, photos, per-frame logs, start positions
 figures/           figures from the report
-scripts/           older scripts from the pilot stage (data checks, sweeps, latency, videos)
+scripts/           older scripts from the pilot stage (data checks, camera grid, uploads)
 ```
 
 `tools/study/`

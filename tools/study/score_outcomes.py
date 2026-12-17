@@ -20,7 +20,7 @@ With the camera straight overhead the parallax shift is small but not zero; it g
 the image edges. The --validate mode measures the real error floor.
 
 --validate CSV columns: photo (file name in photos/, e.g. ep003_after.png), dx_mm, dy_mm
-(your ruler measurement of die center minus pad center, same axes as above).
+(ruler measurement of die center minus pad center, same axes as above).
 """
 
 import argparse

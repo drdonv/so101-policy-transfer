@@ -1,6 +1,6 @@
 """Live webcam view with a pixel-coordinate grid overlay.
 
-Usage: uv run python experiments/cam_grid.py [index] [--w 640 --h 480 --step 40]
+Usage: python scripts/cam_grid.py [index] [--w 640 --h 480 --step 40]
 Keys: q/Esc quit, s save snapshot. Mouse: hover to read pixel coords.
 """
 

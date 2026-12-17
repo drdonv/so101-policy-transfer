@@ -4,7 +4,7 @@ import time
 from lerobot.motors import Motor, MotorNormMode
 from lerobot.motors.feetech import FeetechMotorsBus
 
-# Your follower USB port from the traceback
+# arm B follower port
 PORT = "/dev/tty.usbmodem5B610370621"
 
 # SO-101 follower gripper

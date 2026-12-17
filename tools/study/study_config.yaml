@@ -46,7 +46,7 @@ photos:
 output_root: ~/.cache/huggingface/lerobot/study
 
 scoring:
-  fail_if_overhang_pct_over: 50     # your rule: more than 50% of the die off the pad = failure
+  fail_if_overhang_pct_over: 50     # more than 50% of the die off the pad = failure
   pad_width_side: short             # pad_width_mm is the pad's short side (or: long)
   ignore_rect: null                 # [x, y, w, h] px region to ignore (burned-in text), or null
   pad_min_value: 220                # pad = very bright (HSV V, 0-255); tape border is ~150-165

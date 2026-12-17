@@ -4,7 +4,7 @@ Calibration error (offset_deg):
     Behaves like a real miscalibration: the arm is physically off, but its readout looks normal.
     - command sent to the servo  = policy command + offset
     - position the policy sees   = raw measured position - offset
-    Units: with `use_degrees=True` (LeRobot default, and what your datasets use) body joints are
+    Units: with `use_degrees=True` (LeRobot default, and what my datasets use) body joints are
     already in degrees (360/4095 deg per tick), so the offset is added as-is - no conversion.
     LeRobot truncates commands to whole ticks (~0.088 deg). Offsets on the gripper (0-100 range)
     are refused, as are robots running in -100..100 mode.

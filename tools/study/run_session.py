@@ -1,6 +1,6 @@
 """Run one evaluation session (replaces lerobot-record / lerobot-rollout for the study).
 
-Takes the same flags as your lerobot-rollout command, plus:
+Takes the same flags as lerobot-rollout, plus:
   --arm-id A|B  --session-id S  --condition-id C  --n-spots N  --pad-width-mm W
   [--check-every 50] [--note "..."] [--overhead-camera top] [--study-config path] [--no-extras]
   [--continuous]   no n press between episodes: reset lasts 5 s (arm goes to rest), then the next starts
